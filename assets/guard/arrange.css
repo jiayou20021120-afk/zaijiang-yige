@@ -1,0 +1,114 @@
+#deskArrange .phase-t{font-family:"Songti SC","STSong",serif;font-weight:600;letter-spacing:.05em;margin:0 0 9px}
+#app #tray{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:12px}
+#app .tchip{position:relative;min-height:43px;border:1px solid #bca379;border-radius:7px 9px 7px 6px;background:#f8edd3;color:#49372a;padding:4px 6px;box-shadow:inset 0 0 0 2px #fff6e0;text-align:left}
+#app .tchip.sel{background:#f3db9f;outline:2px solid #806039;outline-offset:-1px}
+#app .tchip.placed{opacity:1}
+#app .tchip.placed::after{content:"";position:absolute;right:4px;top:4px;background:#52725b;border:1px solid #f4ebd0;width:6px;height:6px;border-radius:50%}
+#app .tchip canvas{width:33px;height:33px;flex:none}
+#app .tchip .tt{font-size:12px;gap:3px}
+#app .tchip small{font-size:10px;line-height:1.25;color:#6d543b}
+#app .arr-abilities{margin:0 0 10px;color:#614c35;font-size:12px;line-height:1.55}
+.arr-abilities summary{cursor:pointer}
+.arr-abilities p{margin:4px 0 0}
+#app .arr-sheet{display:none}
+#app:has(#deskArrange:not([hidden])) .arr-sheet{position:relative;display:block;padding:9px 15px 10px;margin:6px 0 0;color:#493827;background:#f0e2be;border:1px solid #b79d72;border-radius:4px 9px 5px 4px;box-shadow:inset 0 0 0 3px #ebd9b1}
+.arr-sheet::after{content:"";position:absolute;inset:3px;pointer-events:none;border:1px dashed #b9a17b;border-radius:3px 7px 4px 3px}
+.arr-sheet strong{font:600 16px/1.5 "Songti SC","STSong",serif}
+.arr-sheet .where{font-size:12px;color:#715537;margin-left:9px}
+.arr-sheet p{font-size:13px;line-height:1.55;margin:2px 0 0}
+.arr-sheet .swatch{display:inline-block;width:16px;vertical-align:middle;border-top:3px dashed #99602a;margin:0 4px 0 0}
+.arr-sheet .sky{border-color:#456e87;margin-left:10px}
+.arr-sheet .song{border-color:#89678c}
+#app:has(#deskArrange:not([hidden])) .stage-wrap > .caption.fade{display:none}
+@media(max-width:540px){
+ #app #deskArrange .phase-t{font-size:16px}
+ #app #tray{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+ #app .tchip{padding:3px;gap:2px;min-height:46px}
+ #app .tchip canvas{width:25px;height:28px;object-fit:contain}
+ #app .tchip .tt{font-size:11px;line-height:1.3}
+ #app .tchip small{display:none}
+ #app:has(#deskArrange:not([hidden])) .desk{padding:12px}
+ #app:has(#deskArrange:not([hidden])) .stage-wrap{scroll-margin-top:4px}
+ #app .arr-sheet p{font-size:12px}
+}
+
+#app:has(#deskArrange:not([hidden])) #cv{image-rendering:auto}
+#app:has(#deskArrange:not([hidden])) .stage{border-radius:5px;box-shadow:0 0 0 1px #a78c62,0 0 0 3px #3e3236,0 8px 22px #100e1c55}
+
+#wardrobeTag{position:absolute;left:1.8%;top:11%;z-index:1;max-width:23%;pointer-events:none;transform:rotate(-2deg);transform-origin:14px 3px;background:linear-gradient(110deg,#f8e8c5,#e5c99b);color:#4e3827;border:1px solid #ac865d;border-radius:3px 8px 5px 4px;box-shadow:1px 3px 3px #21152755;padding:5px 8px 6px;text-align:center}
+#app:has(#deskArrange:not([hidden])):not(:has(.tchip.sel)) #wardrobeTag{pointer-events:auto}
+#wardrobeTag:before{content:"";position:absolute;top:-6px;left:10px;width:6px;height:9px;border:2px solid #927249;border-radius:50%;background:#70523c;box-shadow:inset 1px 1px #d5b37f}
+#wardrobeTag:after{content:"";position:absolute;inset:3px;border:1px dashed #b19a75;border-radius:3px;pointer-events:none}
+#wardrobeTitle{display:block;font:600 clamp(10px,1.1vw,15px)/1.35 "Songti SC",STSong,serif;letter-spacing:.06em}
+#wardrobeVisitors{display:flex;justify-content:center;align-items:end;gap:5px}
+#wardrobeVisitors>span{display:grid;justify-items:center;font-size:clamp(9px,.86vw,12px);line-height:1.2;white-space:nowrap}
+#app:has(#deskArrange:not([hidden])) #wardrobeVisitors>span{cursor:pointer;padding:2px 5px 3px;border-radius:5px;border:1px solid #c5a375;background:#fff6df99;transition:background .15s,transform .12s;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#app:has(#deskArrange:not([hidden])) #wardrobeVisitors>span:hover,#app:has(#deskArrange:not([hidden])) #wardrobeVisitors>span:focus-visible{background:#ffecb9;outline:2px solid #8c6233;outline-offset:1px}
+#app:has(#deskArrange:not([hidden])) #wardrobeVisitors>span.rehearsing{background:#ffe59d;border-color:#7d5528;box-shadow:0 0 0 2px #8c623344}
+#wardrobeHint:not([hidden]){display:block;margin-top:3px;font-size:clamp(9px,.8vw,11px);line-height:1.25;color:#6c4e31;letter-spacing:.02em}
+#app #wavePv .wavepv-lead{flex-basis:100%;font-size:12px;color:#634b34;letter-spacing:.04em}
+#app #wavePv .ek{cursor:pointer;min-height:36px;padding:3px 9px 3px 4px;background:#faf0d7;border-color:#bfa377;transition:background .15s,border-color .15s;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#app #wavePv .ek:hover,#app #wavePv .ek:focus-visible{background:#ffecb9;border-color:#8c6233;outline:2px solid #8c6233;outline-offset:1px}
+#app #wavePv .ek.rehearsing{background:#ffe59d;border-color:#785126;box-shadow:0 0 0 2px #8c623338}
+#wardrobeVisitors canvas{width:clamp(20px,2.5vw,34px);height:clamp(20px,2.5vw,34px)}
+#bedsideNote:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:7px;margin:6px 0 1px;padding:5px 9px 5px 12px;min-height:44px;color:#563a30;background:#f0deba;border:1px solid #b99a73;border-radius:4px 8px 6px 4px;outline:1px dashed #bf9b70;outline-offset:-4px}
+#bedsideWords{font:600 14px/1.5 "Songti SC",STSong,serif}
+#bedsideSkill:not([hidden]){display:flex;align-items:center;gap:4px;flex:none;cursor:pointer;border:1px solid #836340;border-radius:6px;padding:2px 6px;background:#ffe6a8;color:#4a3526;min-height:40px;font-family:inherit;font-weight:600;font-size:13px;line-height:1.3}
+#bedsideSkill canvas{width:28px;height:28px}
+#app .spbtn.thread-pick{border-color:#98692d;outline:2px solid #d6a04e;outline-offset:1px;background:#ffebbc;box-shadow:inset 0 0 0 2px #fff4d7}
+#app:has(#deskNight:not([hidden])) #cv{image-rendering:auto}
+#app:has(#deskNight:not([hidden])) .stage-wrap > .caption.fade{display:none}
+#app:has(#deskArrange:not([hidden]),#deskNight:not([hidden])) .hud :is(.meter,.turns){display:none}
+@media(max-width:600px),(pointer:coarse) and (max-height:600px){
+ #app:has(#deskArrange:not([hidden])) .stage{display:flex;flex-direction:column}
+ #app:has(#deskArrange:not([hidden])) #wardrobeTag:not([hidden]){
+  order:-1;position:relative;left:auto;top:auto;max-width:none;width:100%;box-sizing:border-box;
+  transform:none;pointer-events:auto;visibility:visible;display:flex;flex-wrap:wrap;align-items:center;
+  justify-content:space-between;gap:4px 8px;padding:4px 9px;margin:0 0 3px;border-radius:5px 8px 4px 4px
+ }
+ #app:has(#deskArrange:not([hidden])) #wardrobeTag:before{display:none}
+ #app:has(#deskArrange:not([hidden])) #wardrobeTitle{font-size:12px;margin-right:auto}
+ #app:has(#deskArrange:not([hidden])) #wardrobeVisitors{gap:5px}
+ #app:has(#deskArrange:not([hidden])) #wardrobeVisitors>span{display:inline-flex;align-items:center;gap:3px;min-height:34px;min-width:0;padding:2px 7px;font-size:11px}
+ #app:has(#deskArrange:not([hidden])) #wardrobeHint:not([hidden]){flex-basis:100%;margin:0;text-align:left;font-size:11px}
+}
+@media(max-width:540px){#wardrobeTag{padding:4px 6px 5px;top:14%;max-width:62%}#wardrobeVisitors{gap:4px}#app #wavePv .ek{min-height:42px}#wardrobeVisitors canvas{width:20px;height:20px}#bedsideWords{font-size:12px}#bedsideSkill:not([hidden]){min-height:44px;font-size:12px}}
+
+#app:has(#deskNight:not([hidden])) #bedsideNote[hidden]{display:block;visibility:hidden;height:54px;margin-top:6px}
+
+#app .tchip .toy-seat{display:none}
+@media(max-width:540px){
+ #app #tray{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #app .tchip{min-height:48px;gap:5px;padding:3px 5px}
+ #app .tchip canvas{width:31px;height:34px}
+ #app .tchip .tt{font-size:12px;gap:2px}
+ #app .tchip .toy-seat{display:block;font-size:11px;color:#756145}
+ #app .tchip.placed .toy-seat{color:#47664e}
+ #app:not(:has(#deskArrange:not([hidden]))):has(.tchip.sel) #wardrobeTag{visibility:hidden}
+ .dragghost{transform:translate(-50%,-109%);width:46px;height:46px}
+ #app:has(#deskNight:not([hidden])) #bedsideNote{box-sizing:border-box;min-height:62px;margin:6px 0 1px}
+ #bedsideNote.at-quilt{border-color:#965549;outline-color:#ab6654;background:#f5ddbd}
+ #bedsideNote.at-quilt #bedsideWords{color:#713b32}
+ #bedsideSkill:not([hidden]){min-height:48px;min-width:110px;justify-content:center;font-size:14px;touch-action:manipulation}
+ #bedsideWords{font-size:13px}
+}
+
+body:has(:is(#deskArrange,#deskNight,#lostOv):not([hidden])){
+ --night-line:#526461;--ink-dim:#d0c5ae;
+ background:radial-gradient(ellipse at 13% 4%,#495550 0%,transparent 43%),radial-gradient(ellipse at 100% 75%,#303d3c,transparent 60%),#192b30
+}
+#app:has(:is(#deskArrange,#deskNight,#lostOv):not([hidden])) .hud .brand{
+ font-family:"Songti SC",STSong,serif;font-weight:600;letter-spacing:.12em;color:#f5e5bf
+}
+#app:has(:is(#deskArrange,#deskNight,#lostOv):not([hidden])) .hud .iconbtn{border-color:#83918a77;border-radius:5px;color:#ece1ca}
+#app:has(:is(#deskArrange,#deskNight,#lostOv):not([hidden])) .dream-path{color:#c6c6b7}
+#app:has(:is(#deskArrange,#deskNight,#lostOv):not([hidden])) .dream-path i{border-color:#a69778;border-radius:50%;color:#d9cdb4}
+#app:has(:is(#deskArrange,#deskNight,#lostOv):not([hidden])) .dream-path [aria-current=step] i{background:#e5cf98;color:#433c2d;border-color:#f8e8bf}
+#app:has(:is(#deskArrange,#deskNight,#lostOv):not([hidden])) .stage{border-radius:6px 10px 6px 5px;box-shadow:0 0 0 1px #b29971,0 0 0 3px #423b34,0 8px 20px #0b171944}
+#app:has(:is(#deskArrange,#deskNight,#lostOv):not([hidden])) .desk{
+ border-radius:4px 11px 7px 4px;background-color:#f4e8cf;
+ background-image:linear-gradient(90deg,#bc9e6540,transparent 10px),repeating-linear-gradient(0deg,transparent 0 29px,#bba17c21 29px 30px);
+ box-shadow:0 2px 0 #c9b693,1px 4px 0 #ead8b3,2px 5px 0 #a18969,0 10px 25px #101e2170
+}
+#app #deskArrange :is(#startNight,#autoArrange){border-radius:6px}
+#app #startNight{background:#345952;color:#fff3d7;border-color:#2d4844;box-shadow:inset 0 0 0 1px #94a294}

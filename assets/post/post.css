@@ -1,0 +1,44 @@
+#familyDialog.post-office{width:min(900px,96vw);max-height:94dvh;padding:0;border:1px solid #b8ab92;border-radius:12px;background:#fbf4e3;color:#263c39;box-shadow:0 20px 90px #13192773}
+.post-office .post-sheet{padding:clamp(16px,3vw,36px);position:relative;background:linear-gradient(117deg,#fff9eb,#f7ecd7)}
+.post-sheet::before{content:"";display:block;height:5px;position:absolute;left:0;right:0;top:0;background:repeating-linear-gradient(120deg,#9c5d50 0 14px,#f9edcf 14px 24px,#536e70 24px 38px,#f9edcf 38px 48px)}
+.post-office .post-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.post-office .post-head h2{font:600 clamp(29px,5vw,44px)/1.25 "Songti SC","STSong",serif!important;letter-spacing:.02em;margin:2px 0 10px!important;color:#214842}
+.post-office .post-head small{font:13px/1.6 var(--f-body);color:#725d49}
+.post-office .post-head button{font-size:14px!important;white-space:nowrap}
+.post-office .post-help,.post-office .post-live{font:16px/1.55 var(--f-body);margin:3px 0 15px}
+.post-office .post-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(7px,2vw,19px);list-style:none;padding:0;margin:15px 0 18px;counter-reset:folio}
+.post-office .post-card{counter-increment:folio;min-width:0;position:relative}
+#familyDialog .post-image{box-sizing:border-box;display:block;width:100%;padding:5px 5px 8px;background:#fffcf2;border:1px solid #b7a98b;box-shadow:0 3px 6px #4b3c1f1b;border-radius:4px;color:#2f423d;text-align:left;user-select:none;touch-action:manipulation;cursor:grab}
+#familyDialog .post-image[aria-pressed=true]{outline:3px solid #ad6443;outline-offset:1px;background:#fff4d6}
+.post-office .post-image canvas,.post-office .post-received canvas{width:100%;height:auto;display:block;background:#c9c4a6;pointer-events:none;border-radius:1px}
+.post-office .post-image strong{font:600 clamp(13px,2vw,20px)/1.5 var(--f-body);display:block;margin:6px 2px 0}
+.post-office .post-image strong::before{content:counter(folio) "　";font:italic 15px Georgia;color:#97694d}
+.post-office .post-ghost{opacity:.25}#familyDialog .post-card button:focus-visible{outline:3px solid #8e5029;outline-offset:1px}
+.post-office .post-address{display:grid;grid-template-columns:1fr auto;align-items:end;gap:16px;border-top:1px solid #c7baa1;padding-top:10px}
+.post-office .post-address label{font-size:15px;margin:0!important;color:#5e503e}
+#familyDialog .post-address input{background:transparent;border:0;border-bottom:1px solid #a59678;border-radius:0;font-size:18px}
+#familyDialog .post-send{background:#305a52;color:#fff7e8;padding:10px 18px;border-color:#305a52}
+.post-office .post-river{width:100%;height:auto;display:block;border-radius:5px;cursor:crosshair;touch-action:manipulation}
+.post-office .post-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+.post-office .post-controls button{min-height:42px;font-size:15px!important}
+.post-office .post-live{margin:10px 0 0;min-height:1.55em;color:#5a4933}
+.post-office .post-received{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:center;margin:14px 0}
+.post-office .post-received figure{margin:0;background:#fffdf4;border:1px solid #c3b99d;padding:7px 7px 0;box-shadow:1px 3px 9px #60492e1a}
+.post-office .post-received figcaption{color:#575044;font-size:14px;padding:7px 0}
+.post-office .post-answer{font:19px/1.65 "Songti SC",serif;color:#354c40;white-space:pre-line}
+.post-office .post-quote{font:17px/1.5 var(--f-body);border-left:2px solid #ac8561;padding-left:10px;overflow-wrap:anywhere}
+.post-office .post-status{font-size:14px;color:#755c43;margin:8px 0 0}
+@media(max-width:540px){.post-office .post-sheet{padding:19px 13px 15px}.post-office .post-address,.post-office .post-received{grid-template-columns:1fr;gap:10px}.post-office .post-address button{justify-self:start}.post-office .post-received canvas{max-height:27dvh;object-fit:cover}.post-office .post-image strong::before{content:counter(folio) " ";font-size:12px}.post-office .post-image strong{margin:3px 0 0}#familyDialog .post-image{padding:3px 3px 5px}.post-office .post-cards{gap:5px}.post-office .post-help,.post-office .post-live{font-size:15px}}
+#familyDialog .post-previous{font-size:14px;background:none;border:0;text-decoration:underline;text-underline-offset:3px;padding:4px 0}
+.mail-print{border-top:5px solid #687e79}.mail-print h2{margin:14px 0 22px!important}.mail-thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.mail-thumbs figure{margin:0}.mail-thumbs canvas{width:100%;height:auto}.mail-thumbs figcaption{font:15px/1.6 var(--f-body);margin-top:4px}.mail-print .mail-message{margin:22px 0;white-space:pre-wrap;font:22px/1.7 "Songti SC",serif}.mail-print footer{text-align:right;color:#6b6957;font-size:14px}
+@media print{.mail-print{padding-top:26mm}.mail-print .mail-thumbs{gap:4mm}.mail-print .mail-thumbs canvas{width:100%;height:auto;margin:0}.mail-print h2{display:block!important}.mail-print .mail-message{margin:9mm 0}.mail-print footer{border-top:1px solid #9b9b8e;padding-top:4mm}}
+
+.post-office .post-received figure{position:relative;box-shadow:0 11px 27px #57332129;rotate:-1.5deg}
+.post-office .post-received figure:after{content:"芦苇岸 · 已收";position:absolute;right:6px;bottom:6px;border:3px double #a63623;border-radius:45%;color:#a63623;rotate:-13deg;padding:8px 7px;background:#fff7dddc;font:bold clamp(12px,1.2vw,18px)/1.1 var(--f-serif)}
+.post-office .post-sheet .post-river{box-shadow:0 0 0 3px #fff9e6,0 0 0 4px #b49668,0 6px 15px #6744203a;margin-bottom:15px}
+.post-office .post-card:nth-child(odd){rotate:-1deg}
+.post-office .post-card:nth-child(even){rotate:1deg}
+@media(prefers-reduced-motion:no-preference){
+ .post-office .post-received canvas{animation:arrive-photo .44s ease-out}
+ @keyframes arrive-photo{from{opacity:.18;transform:translateY(12px) rotate(2deg)}}
+}

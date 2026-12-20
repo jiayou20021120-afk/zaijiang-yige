@@ -1,0 +1,64 @@
+#app #deskArrange .row{display:grid;grid-template-columns:1fr 1fr minmax(132px,1.52fr);gap:6px;margin-top:12px}
+#app #deskArrange .row .hint{grid-column:1/-1}
+#app #deskArrange .row .btn{margin:0;min-height:44px;border:1px solid #a78b5c;border-radius:7px;font-size:clamp(13px,1.14vw,16px);padding:8px 4px}
+#app #deskArrange #autoBtn{color:#435444;background:#fff3d978}
+#app #deskArrange #runNight{
+ color:#ffe7ad;white-space:nowrap;letter-spacing:0;
+ background:radial-gradient(ellipse at 30% 140%,#615379,transparent 60%),linear-gradient(116deg,#192940,#353752 55%,#162940);
+ box-shadow:inset 0 0 0 3px #29324b,inset 0 0 0 4px #d5b37866,0 3px 5px #65462c26
+}
+@media(max-width:1019px){
+ #app #deskArrange:not([hidden]){display:flex;flex-direction:column}
+ #app #deskArrange .row{order:-1;grid-template-columns:1fr 1fr minmax(115px,1.48fr);margin:0 0 14px;gap:5px}
+ #app #deskArrange .row .hint{grid-row:2}
+ #app #deskArrange .row .btn{font-size:clamp(12px,3.5vw,15px)}
+}
+@media(max-width:350px){
+ #app:has(#deskArrange:not([hidden])) .hud .brand{font-size:15px;letter-spacing:.02em}
+ #app:has(#deskArrange:not([hidden])) .hud{gap:4px}
+}
+.bed-trip{width:100vw;height:100dvh;max-width:none;max-height:none;inset:0;margin:0;padding:0;overflow:hidden;border:0;background:#131635;color:#fff4d2;user-select:none;font-family:"Songti SC",serif;--edge:max(17px,3vw)}
+.bed-trip::backdrop{background:#14162e}
+.bed-trip .runway{position:absolute;inset:0;width:100%;height:100%;outline:none;touch-action:none}
+.bed-trip header,.bed-trip footer,.bt-skills{position:absolute;display:flex;align-items:center;justify-content:space-between;gap:10px;left:var(--edge);right:var(--edge);pointer-events:none}
+.bed-trip header{top:max(20px,4vh)}
+.bed-trip footer,.bt-skills{bottom:max(23px,5vh)}
+.bed-trip button,.bt-meter,.bt-score{background:#151937d9;color:#ffebc7;border:1px solid #ffda9f61;border-radius:28px;padding:11px 20px;font:600 clamp(14px,1.22vw,18px) "Songti SC",serif;box-shadow:0 5px 18px #110c322e}
+.bed-trip button{pointer-events:auto;cursor:pointer}
+.bed-trip [hidden]{display:none!important}
+.bed-trip :is([data-jump],[data-run]){background:#ffdf96;color:#362449;padding:13px 28px;font-size:18px}
+.bed-trip button:disabled{opacity:.54;text-decoration:line-through}
+.bt-meter{display:flex;align-items:center;gap:12px;font-size:14px}
+.bt-meter div{background:#fff2ce36;width:clamp(75px,17vw,280px);height:3px;border-radius:5px}
+.bt-meter i{display:block;width:0;height:100%;background:#ffda79;box-shadow:0 0 9px #ffcb78}
+.bt-story{position:absolute;top:16%;text-shadow:0 1px 5px #19132d,0 2px 26px #090d30,0 0 10px #161334;width:100%;text-align:center;pointer-events:none}
+.bt-story b{font-size:clamp(22px,2.6vw,43px);letter-spacing:.08em;display:block;margin-bottom:8px}
+.bt-story span{font-size:clamp(14px,1.35vw,23px);font-weight:bold}
+.bt-score{color:#ffdc81;letter-spacing:.13em}
+.bt-skills{left:calc(var(--edge) + 126px);justify-content:flex-end;flex-wrap:wrap}
+.bt-skills button:not(:disabled){background:#382743ed;border-color:#fbd898b8}
+@media(max-width:740px){
+.bed-trip header{flex-wrap:wrap;gap:6px}.bt-meter{order:3;flex-basis:100%;justify-content:center;padding:6px}.bt-meter div{width:51%}
+.bed-trip button,.bt-score{padding:9px 13px;font-size:14px}
+.bt-story{top:19%}.bt-skills{left:112px;gap:5px}
+}
+@media(max-height:500px){.bt-story{top:23%}.bt-skills button{font-size:12px;padding:8px}}
+.bt-cameras{display:flex;gap:8px}
+.bed-trip [data-follow][aria-pressed=true]{color:#ffda94;background:#412959e8;border-color:#ffd990a6}
+.bed-trip [data-follow][aria-pressed=true]::before{content:"✦";margin-right:6px}
+@media(max-width:740px){.bt-cameras{gap:4px}.bt-cameras button{padding:9px 10px}}
+.bed-trip::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 12vmin #120b3638}
+.bed-trip .flight-health{display:flex;position:absolute;pointer-events:none;bottom:15%;left:50%;transform:translateX(-50%);align-items:center;gap:12px;padding:6px 15px;background:#160f2abf;color:#fff2d6;font-size:14px;border-radius:24px;letter-spacing:.08em}
+.flight-health span{width:112px;height:4px;background:#9277978c;border-radius:3px}
+.flight-health i{display:block;height:100%;background:#f29aca;box-shadow:0 0 7px #ec76af;border-radius:inherit}
+@media(max-width:740px){.bed-trip .flight-health{top:calc(max(20px,4vh) + 90px);bottom:auto;width:max-content}.bt-skills{left:95px}.bt-skills button{padding:8px 10px}}
+
+@media(hover:hover){.bt-skills button:not(:disabled):hover{background:#ffdf96;color:#362449}}
+
+.bed-trip .bt-shelf>div{position:absolute;left:var(--edge);right:var(--edge);display:flex;align-items:center;justify-content:space-between;color:#ffe6a7}
+.bt-shelf>div:first-child{top:max(15px,3vh)}
+.bt-shelf>div:last-child{bottom:max(15px,3vh);max-width:400px;margin:auto}
+.bt-shelf :is(select,span){border:1px solid #ffe0a258;border-radius:24px;background:#151937eb;color:#ffe6a7;padding:10px 19px;font:600 16px "Songti SC",serif;text-align:center}
+.bt-shelf select{max-width:61%;cursor:pointer}
+.bed-trip .bt-shelf :is([data-before],[data-after]){font-size:28px;line-height:24px;width:46px;padding:10px}
+@media(max-width:480px){.bt-shelf [data-count]{font-size:13px;padding:9px}.bt-shelf select{font-size:14px;padding:10px}}

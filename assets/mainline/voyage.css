@@ -1,0 +1,37 @@
+.atlas-tools [data-sail]{background:#1a574f;color:#fff0b9;border:1px solid #e7ce82;box-shadow:0 2px 0 #123f38}
+.atlas-tools:has([data-sail]:not([hidden])) [data-send]{background:#fff6db;color:#384d42;border-color:#948a64}
+.atlas-tools:has([data-sail]:not([hidden])) [data-bend]{display:none}
+.ink-trip{position:fixed;inset:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;padding:0;border:0;overflow:hidden;background:#234049;color:#fff4cf;font:600 16px/1.4 "Songti SC","STSong",serif;user-select:none;overscroll-behavior:none}
+.ink-trip::backdrop{background:#18353c}
+.ink-trip[open]{display:block}
+.ink-trip .trip-view{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+.ink-trip .trip-view:active{cursor:grabbing}
+.ink-trip .trip-top,.ink-trip .trip-foot{display:flex;position:absolute;left:max(4%,env(safe-area-inset-left));right:max(4%,env(safe-area-inset-right));align-items:center;justify-content:space-between;gap:12px;pointer-events:none}
+.ink-trip .trip-top{top:max(4%,env(safe-area-inset-top))}
+.ink-trip .trip-foot{bottom:max(5%,env(safe-area-inset-bottom))}
+.ink-trip button,.ink-trip .trip-count{border-radius:30px;border:1px solid #fff2bf80;background:#12373bdf;color:#fff6db;padding:10px 19px;min-height:45px;box-shadow:0 3px 12px #19333728;font:inherit;letter-spacing:.035em;white-space:nowrap}
+.ink-trip button{pointer-events:auto;cursor:pointer;touch-action:manipulation}
+.ink-trip button:hover{filter:brightness(1.14)}
+.ink-trip button:focus-visible{outline:3px solid white;outline-offset:3px}
+.ink-trip .trip-count,.ink-trip .trip-map{display:flex;gap:9px;align-items:center}
+.ink-trip .trip-map{padding:0 16px 0 10px}
+.ink-trip .trip-map canvas{width:clamp(125px,16vw,204px);height:auto}
+.ink-trip .trip-map span{font-size:14px}
+.ink-trip .trip-count{padding:10px 17px;font-family:Georgia,serif;font-size:16px}
+.ink-trip .trip-count i{width:12px;height:16px;border:1px solid #ffe6a9;display:block;border-radius:45%;transform:rotate(27deg)}
+.ink-trip .trip-count i.lit{background:#ffdc75;box-shadow:0 0 12px #ffc23b}
+.ink-trip button[data-go],.ink-trip button[data-finish]{background:#ffe3a0;color:#26453e;border-color:#ffefc7;padding:11px 27px;font-size:18px}
+.ink-trip [hidden]{display:none!important}
+.ink-trip .trip-caption{position:absolute;top:16%;left:50%;transform:translateX(-50%);text-align:center;pointer-events:none;white-space:nowrap;text-shadow:0 2px 6px #132e39,0 0 26px #172c2f,1px 1px 2px #2b332bb0}
+.ink-trip .trip-caption strong{font-size:clamp(24px,3vw,43px);letter-spacing:.095em;display:block;margin-bottom:5px;color:#fff9e7}
+.ink-trip .trip-caption span{font-size:clamp(14px,1.32vw,20px);letter-spacing:.045em;color:#fff9dc}
+@media(max-width:590px){
+ .ink-trip .trip-top,.ink-trip .trip-foot{gap:5px}
+ .ink-trip button,.ink-trip .trip-count,.ink-trip button[data-finish]{font-size:14px;padding:8px 12px}
+ .ink-trip .trip-count{gap:5px;padding:7px 10px}.ink-trip .trip-count i{width:9px;height:13px}
+ .ink-trip .trip-map{padding:0 11px 0 4px;gap:4px}
+ .ink-trip .trip-caption{top:18%}
+ .ink-trip .trip-foot:has([data-finish]:not([hidden])) .trip-count i{display:none}
+ .paper-stage .atlas-editor .atlas-tools button{padding:6px 9px;letter-spacing:0}
+}
+@media(max-height:480px){.ink-trip .trip-caption{top:22%}.ink-trip .trip-caption strong{font-size:23px}}
