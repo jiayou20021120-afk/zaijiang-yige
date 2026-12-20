@@ -3155,8 +3155,9 @@ const BedCrossing=({state,begin,cast,toys,note,leave,reduce})=>{
   const radius=clamp(height*.46,.57,1.04);
   plinth.scale.set(radius,min(1,radius),radius);
   cosmos.quaternion.copy(cam.quaternion);
-  cosmos.position.set(0,0,-14).applyQuaternion(cam.quaternion).add(cam.position);
-  const skySize=14*.604*max(1.8,cam.aspect/1.5);
+  const skyDistance=max(14,distance+5);
+  cosmos.position.set(0,0,-skyDistance).applyQuaternion(cam.quaternion).add(cam.position);
+  const skySize=skyDistance*.604*max(1.8,cam.aspect/1.5);
   cosmos.scale.set(skySize*1.5,skySize,1);
   lightData.lantern.value.set(1.8,2.46,-11.86);lightData.magicPower.value=0;
  }
